@@ -114,7 +114,7 @@
   .hint{margin:0;font-size:12px;color:var(--ink-faint)}
 
   .grid{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
-  @media (min-width:560px){ .grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:560px){ .grid{grid-template-columns:1fr 1fr} .grid.single{grid-template-columns:1fr} }
 
   .card{
     background:var(--card);
@@ -298,6 +298,7 @@ function render(){
   const query = $q.value;
   const shown = PRODUCTS.filter(p => matches(p, query));
   $list.innerHTML = shown.map(card).join('');
+  $list.classList.toggle('single', shown.length === 1);
   const filtering = norm(query).length > 0;
   $count.innerHTML = `${filtering ? '검색 결과' : '전체'} <b>${shown.length}</b>개`;
   $hint.textContent = filtering ? `"${query.trim()}"` : '최신 등록순';
